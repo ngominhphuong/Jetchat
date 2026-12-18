@@ -53,6 +53,8 @@ fun JetchatApp() {
     val drawerState = rememberDrawerState(initialValue = Closed)
     val scope = rememberCoroutineScope()
 
+    // Comment here
+
     JetchatDrawer(
         // Derived from the back stack, so it can't get out of sync with the displayed screen
         selectedKey = backStack.last(),
