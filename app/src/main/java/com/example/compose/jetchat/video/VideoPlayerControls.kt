@@ -41,6 +41,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Slider
 import androidx.compose.material3.SliderDefaults
 import androidx.compose.material3.Text
+import androidx.compose.material3.rememberSliderState
 import androidx.compose.material3.ripple
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
@@ -448,19 +449,21 @@ private fun VideoPlayerProgressSlider(
         0f
     }
     Slider(
-        value = progressFraction,
+        state = rememberSliderState(
+            value = progressFraction
+        ),
         onValueChange = { progress ->
             onUserInteraction()
             onSeekTo(progress)
         },
+        modifier = modifier
+            .height(24.dp)
+            .padding(horizontal = 6.dp),
         colors = SliderDefaults.colors(
             thumbColor = Color.White,
             activeTrackColor = Color.White,
             inactiveTrackColor = Color.White.copy(alpha = 0.3f),
-        ),
-        modifier = modifier
-            .height(24.dp)
-            .padding(horizontal = 6.dp),
+        )
     )
 }
 
